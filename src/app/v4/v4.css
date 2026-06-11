@@ -1,0 +1,309 @@
+/* v4 — minimal Iman-Gadzi / ClickFunnels-inspired Etsy landing */
+
+.v4 {
+  --c-bg: #faf6f0;          /* warmer cream, more editorial */
+  --c-bg-alt: #f1ebe1;
+  --c-ink: #15110d;         /* near-black with warmth */
+  --c-ink-soft: #3a342d;
+  --c-muted: #6f6760;
+  --c-line: #e3dccf;
+  --c-line-soft: #efe9dd;
+
+  --c-orange: #ec5a1a;       /* Etsy-orange, slightly deeper */
+  --c-orange-dark: #d04b14;
+  --c-orange-soft: #fdeadc;
+
+  --c-cream-on-dark: #faf6f0;
+
+  --f-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --f-display: var(--font-instrument-serif), Georgia, serif;
+  --f-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --fs-eyebrow: 0.78rem;
+  --fs-body: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  --fs-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + 1vw, 1.875rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --fs-h1: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --fs-hero: clamp(2rem, 1.2rem + 2.2vw, 3.25rem);
+
+  --sp-section: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --r-btn: 999px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+}
+
+body:has(.v4) {
+  background: var(--c-bg) !important;
+  color: var(--c-ink) !important;
+}
+
+.v4 ::selection { background: var(--c-orange); color: white; }
+
+/* ---------- Containers ---------- */
+.v4 .container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+@media (min-width: 768px) {
+  .v4 .container { padding: 0 2.5rem; }
+}
+.v4 .narrow {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+@media (min-width: 768px) { .v4 .narrow { padding: 0 2rem; } }
+.v4 .narrow-sm {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Type ---------- */
+.v4 .eyebrow {
+  font-family: var(--f-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  font-weight: 500;
+}
+
+/* Note: Tailwind v4 generates utility classes `.h-1`/`.h-2`/`.h-3` for height.
+   We force `height: auto` so OUR typography classes (same names) work. */
+.v4 .h-hero {
+  height: auto;
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+.v4 .h-1 { height: auto; font-size: var(--fs-h1); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.v4 .h-2 { height: auto; font-size: var(--fs-h2); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.v4 .h-3 { height: auto; font-size: var(--fs-h3); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.v4 h1, .v4 h2, .v4 h3, .v4 h4, .v4 h5, .v4 h6 {
+  margin: 0;
+  font-feature-settings: "kern" 1;
+}
+.v4 .serif {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: inherit;
+  vertical-align: baseline;
+  font-feature-settings: "kern" 1;
+}
+/* When serif span sits inside a heading, match optical size + line-height */
+.v4 .h-1 .serif, .v4 .h-2 .serif, .v4 .h-3 .serif, .v4 .h-hero .serif {
+  font-size: 1.05em;
+  font-style: italic;
+  line-height: inherit;
+}
+
+.v4 .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--c-ink-soft); }
+.v4 .body { font-size: var(--fs-body); line-height: 1.7; color: var(--c-ink-soft); }
+.v4 .body-tight { line-height: 1.55; }
+
+.v4 .orange { color: var(--c-orange); }
+.v4 .muted { color: var(--c-muted); }
+
+.v4 .underline-orange {
+  background-image: linear-gradient(var(--c-orange), var(--c-orange));
+  background-position: 0 92%;
+  background-repeat: no-repeat;
+  background-size: 100% 8%;
+  padding: 0 0.05em;
+}
+
+/* ---------- Buttons ---------- */
+.v4 .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.75rem;
+  border-radius: var(--r-btn);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 180ms var(--ease), background 180ms var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.v4 .btn:hover { transform: translateY(-1px); }
+.v4 .btn-orange {
+  background: var(--c-orange); color: white;
+  box-shadow: 0 14px 32px -12px rgba(236, 90, 26, 0.5);
+}
+.v4 .btn-orange:hover { background: var(--c-orange-dark); }
+.v4 .btn-dark { background: var(--c-ink); color: white; }
+.v4 .btn-dark:hover { background: #000; }
+.v4 .btn-ghost { background: transparent; color: var(--c-ink); border-color: var(--c-line); }
+.v4 .btn-ghost:hover { background: white; border-color: var(--c-ink); }
+
+.v4 .btn-lg { padding: 1.2rem 2.25rem; font-size: 1.1rem; }
+.v4 .btn-block { width: 100%; }
+
+/* ---------- Sections ---------- */
+.v4 .section { padding: var(--sp-section) 0; }
+.v4 .section-tight { padding: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0; }
+.v4 .section-alt { background: var(--c-bg-alt); }
+.v4 .section-dark { background: var(--c-ink); color: var(--c-cream-on-dark); }
+
+/* ---------- Rule line ---------- */
+.v4 .rule {
+  height: 1px;
+  background: var(--c-line);
+  width: 100%;
+}
+
+/* ---------- Top bar ---------- */
+.v4 .topbar {
+  background: var(--c-ink);
+  color: var(--c-cream-on-dark);
+  padding: 0.65rem 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- VSL frame ---------- */
+.v4 .vsl {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--c-ink);
+  border: 1px solid var(--c-line);
+  box-shadow: 0 30px 60px -30px rgba(21, 17, 13, 0.3);
+}
+
+/* ---------- Marquee ---------- */
+@keyframes v4marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.v4 .marquee { animation: v4marquee 38s linear infinite; }
+
+/* ---------- Accordion ---------- */
+.v4 .acc-item {
+  border-bottom: 1px solid var(--c-line);
+}
+.v4 .acc-item.open .acc-icon {
+  background: var(--c-orange);
+  color: white;
+  transform: rotate(45deg);
+}
+
+/* ---------- Focus ---------- */
+.v4 :where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--c-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes v4fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.v4 .reveal { animation: v4fadeUp 700ms var(--ease) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v4 .reveal, .v4 .marquee { animation: none !important; }
+}
+
+/* ---------- Responsive grids ---------- */
+@media (max-width: 760px) {
+  .v4 .grid-2 { grid-template-columns: 1fr !important; }
+  .v4 .grid-3 { grid-template-columns: 1fr !important; }
+  .v4 .grid-4 { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 480px) {
+  .v4 .grid-4 { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Stars ---------- */
+.v4 .stars {
+  display: inline-flex; gap: 1px;
+  color: var(--c-orange);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Pill ---------- */
+.v4 .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: white;
+  border: 1px solid var(--c-line);
+  color: var(--c-ink-soft);
+}
+.v4 .pill-orange { background: var(--c-orange-soft); border-color: var(--c-orange); color: var(--c-orange-dark); }
+
+/* ---------- Result row ---------- */
+.v4 .result-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--c-line);
+}
+@media (max-width: 600px) {
+  .v4 .result-row { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+/* ---------- Avatar ---------- */
+.v4 .avatar-sm {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: white;
+}
+
+/* ---------- Sticky mobile CTA ---------- */
+.v4 .sticky-cta {
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  z-index: 40;
+  background: var(--c-ink);
+  color: white;
+  border-radius: var(--r-btn);
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 16px 32px -8px rgba(21,17,13,0.35);
+}
+@media (max-width: 899px) {
+  .v4 .sticky-cta { display: flex; }
+  body:has(.v4) main { padding-bottom: 90px; }
+}
+
+/* ---------- Number callout ---------- */
+.v4 .stat-num {
+  font-size: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+  line-height: 1;
+}
+.v4 .stat-lbl {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--c-muted);
+  margin-top: 0.5rem;
+}
