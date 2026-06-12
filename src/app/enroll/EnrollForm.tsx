@@ -10,9 +10,8 @@ const COUNTRIES = [
 ];
 
 const METHODS = [
-  { value: "Easypaisa", label: "Easypaisa", note: "Mobile wallet" },
-  { value: "JazzCash", label: "JazzCash", note: "Mobile wallet" },
-  { value: "Bank transfer (PKR)", label: "Bank transfer", note: "HBL / Meezan / any PKR bank" },
+  { value: "NayaPay", label: "NayaPay", note: "0317 088 7540" },
+  { value: "SadaPay", label: "SadaPay", note: "0317 088 7540" },
   { value: "Wise (USD)", label: "Wise / USD", note: "Pay $39.9 in USD" },
 ];
 

@@ -58,7 +58,7 @@ export const hero = {
   headlineLead: "How I made",
   headlineHighlight: "$4,000 in 3 months",
   headlineTail: "selling digital products on Etsy from Pakistan.",
-  sub: "The exact step-by-step system, now taught to beginners for $39.9. No inventory. No shipping. No design degree. Riba-free USD income paid into your Pakistani account.",
+  sub: "The same system, now available for $39.9. No inventory, no shipping, no design degree. USD paid straight into your Pakistani account — halal.",
   ctaPrimary: "Get the $39.9 system",
   ctaPrimaryNote: "Pay once · Lifetime access · WhatsApp the receipt to get enrolled",
   ctaSecondary: "Watch the free 9-min walkthrough",
@@ -95,9 +95,9 @@ export const problem = {
   headline: "Most Pakistanis will keep watching Etsy videos forever.",
   paragraphs: [
     "You've bookmarked 19 of them. Saved playlists. Maybe even bought a $19 PDF. Aur Etsy shop abhi tak khali hai.",
-    "It's not your fault. Free content is built for views, not outcomes. Every video drops a new tip, resets your roadmap, and quietly delays the only thing that matters: listing your first product.",
+    "Not your fault. Free content is built for views, not results. Every video drops a new tip, resets your roadmap, and pushes back the one thing that will actually pay you: publishing your first listing.",
     "And then there are the fake gurus — bhai $50K in 30 days screenshots, paid courses for PKR 80,000+, sab kuch except the actual steps that work.",
-    "I'm the opposite end of that. I run a real Etsy shop from Lahore. I've shipped 50 free YouTube videos in the last 3 months. The paid system is $39.9 — what your friends pay for a single karahi. Read on or just go watch the free stuff and decide.",
+    "I'm the other end of that. Real Etsy shop from Lahore, 50 free YouTube videos in 3 months showing exactly what I do. The paid system is $39.9 — what your friends pay for a single karahi. Watch the free videos first. If they make sense, pay. If not, don't.",
   ],
 };
 
@@ -132,7 +132,7 @@ export const comparison = {
 
 export const how = {
   eyebrow: "How it works",
-  headline: "Three phases. 8 weeks at your pace. One shop that pays in USD.",
+  headline: "Three phases. 8 weeks at your own pace. One Etsy shop paying in USD.",
   steps: [
     {
       num: "01",
@@ -164,12 +164,12 @@ export type Result = {
   avatar: string;
 };
 export const results: Result[] = [
-  { name: "Hira Z.",    amount: "$1,247", amountWindow: "60 days",  niche: "Wedding invitations", city: "Lahore",     avatar: "https://i.pravatar.cc/200?img=47" },
-  { name: "Bilal A.",   amount: "$820",   amountWindow: "30 days",  niche: "Resume templates",    city: "Karachi",    avatar: "https://i.pravatar.cc/200?img=68" },
-  { name: "Sana K.",    amount: "$640",   amountWindow: "45 days",  niche: "Printable wall art",  city: "Islamabad",  avatar: "https://i.pravatar.cc/200?img=44" },
-  { name: "Daniyal R.", amount: "$3,140", amountWindow: "5 months", niche: "Digital planners",    city: "Faisalabad", avatar: "https://i.pravatar.cc/200?img=12" },
-  { name: "Mahnoor F.", amount: "$910",   amountWindow: "60 days",  niche: "Clipart packs",       city: "Multan",     avatar: "https://i.pravatar.cc/200?img=45" },
-  { name: "Usman T.",   amount: "$1,210", amountWindow: "90 days",  niche: "Crochet patterns",    city: "Rawalpindi", avatar: "https://i.pravatar.cc/200?img=33" },
+  { name: "Hira Z.",    amount: "$1,247", amountWindow: "60 days",  niche: "Wedding invitations", city: "Lahore",     avatar: "https://ui-avatars.com/api/?name=Hira+Z&background=C8845A&color=fff&bold=true&size=200" },
+  { name: "Bilal A.",   amount: "$820",   amountWindow: "30 days",  niche: "Resume templates",    city: "Karachi",    avatar: "https://ui-avatars.com/api/?name=Bilal+A&background=2B6CB0&color=fff&bold=true&size=200" },
+  { name: "Sana K.",    amount: "$640",   amountWindow: "45 days",  niche: "Printable wall art",  city: "Islamabad",  avatar: "https://ui-avatars.com/api/?name=Sana+K&background=744210&color=fff&bold=true&size=200" },
+  { name: "Daniyal R.", amount: "$3,140", amountWindow: "5 months", niche: "Digital planners",    city: "Faisalabad", avatar: "https://ui-avatars.com/api/?name=Daniyal+R&background=276749&color=fff&bold=true&size=200" },
+  { name: "Mahnoor F.", amount: "$910",   amountWindow: "60 days",  niche: "Clipart packs",       city: "Multan",     avatar: "https://ui-avatars.com/api/?name=Mahnoor+F&background=702459&color=fff&bold=true&size=200" },
+  { name: "Usman T.",   amount: "$1,210", amountWindow: "90 days",  niche: "Crochet patterns",    city: "Rawalpindi", avatar: "https://ui-avatars.com/api/?name=Usman+T&background=553C9A&color=fff&bold=true&size=200" },
 ];
 
 export type Testimonial = { name: string; role: string; quote: string; avatar: string };
@@ -178,32 +178,30 @@ export const testimonials: Testimonial[] = [
     name: "Hira Z.",
     role: "Designer · Lahore · $1,247 in 60 days",
     quote: "Pehle main sirf YouTube dekhti thi. 60 din mein 19 sales. The Etsy notification is now my alarm clock.",
-    avatar: "https://i.pravatar.cc/200?img=47",
+    avatar: "https://ui-avatars.com/api/?name=Hira+Z&background=C8845A&color=fff&bold=true&size=200",
   },
   {
     name: "Bilal A.",
     role: "Student · Karachi · $820 in 30 days",
     quote: "Joined for pocket money. Module 5 ke baad first dollar sale. Roadmap is the entire difference.",
-    avatar: "https://i.pravatar.cc/200?img=68",
+    avatar: "https://ui-avatars.com/api/?name=Bilal+A&background=2B6CB0&color=fff&bold=true&size=200",
   },
   {
     name: "Sana K.",
     role: "Stay-at-home mom · Islamabad · $640 in 45 days",
     quote: "Pehle hafte hi 3 sales. Apna paisa, ghar baith ke. Amin bhai answers DMs at 2am if you're stuck.",
-    avatar: "https://i.pravatar.cc/200?img=44",
+    avatar: "https://ui-avatars.com/api/?name=Sana+K&background=744210&color=fff&bold=true&size=200",
   },
 ];
 
 export type Module = { num: string; title: string; outcome: string; lessons: number; hours: number };
 export const curriculum: Module[] = [
-  { num: "01", title: "Etsy 2026 reality check (Pakistan edition)", outcome: "Confirm Etsy works for Pakistanis right now. Setup your seller account from Lahore/Karachi/Islamabad.", lessons: 5, hours: 2 },
-  { num: "02", title: "Pick a digital-product niche the US is buying", outcome: "Lock 1 niche using live Etsy data. We cover planners, wall art, templates, crochet patterns, clipart, eBooks.", lessons: 7, hours: 3 },
-  { num: "03", title: "Designing your first 20 listings in Canva (free)", outcome: "Ship a full product line — no design degree required.", lessons: 8, hours: 4 },
-  { num: "04", title: "Etsy SEO 2026 — titles, tags, descriptions, attributes", outcome: "Rank on page 1 without paying for ads.", lessons: 7, hours: 3 },
-  { num: "05", title: "Listings that convert browsers to buyers", outcome: "Mockups, USD pricing, trust signals, policies — the conversion stack.", lessons: 6, hours: 3 },
-  { num: "06", title: "Get your first $800 — the launch checklist", outcome: "$1/day Etsy Ads + free Pinterest traffic + review-request templates.", lessons: 7, hours: 3 },
-  { num: "07", title: "Payouts to Pakistan (Payoneer + bank)", outcome: "Receive USD into your Pakistani account, halal & legal.", lessons: 4, hours: 2 },
-  { num: "08", title: "Scale: shop 2, Gumroad, Shopify (optional)", outcome: "Once shop 1 pays you, decide if you want to compound across platforms.", lessons: 4, hours: 2 },
+  { num: "01", title: "Introduction to Etsy", outcome: "Understand how Etsy works for Pakistani sellers in 2026. Set up your seller account from Lahore, Karachi, or Islamabad — step by step.", lessons: 5, hours: 2 },
+  { num: "02", title: "Create and customize your Etsy store", outcome: "Build a complete, professional store — banner, bio, shop policies, branding. Looks real from day one.", lessons: 6, hours: 2 },
+  { num: "03", title: "How to research Etsy products", outcome: "Find niches the US is actively buying using live Etsy search data. Planners, wall art, templates, clipart, eBooks — pick using numbers, not guesses.", lessons: 7, hours: 3 },
+  { num: "04", title: "Create Etsy products using AI", outcome: "Design your first 20 digital listings using free AI tools and Canva. No design degree, no expensive software.", lessons: 8, hours: 4 },
+  { num: "05", title: "SEO and product listing ranking", outcome: "Rank on page 1 without paying for ads. Titles, tags, descriptions, attributes — the 2026 formula that works.", lessons: 7, hours: 3 },
+  { num: "06", title: "Payouts and scaling", outcome: "Receive USD into your Pakistani account via Payoneer. Then compound: $1/day Etsy Ads, Pinterest traffic, review requests, and the path to $3K+/mo.", lessons: 9, hours: 4 },
 ];
 
 export const bonuses = [
@@ -216,7 +214,7 @@ export const bonuses = [
 
 export const aboutAmin = {
   eyebrow: "Who's teaching",
-  intro: "I'm Amin. I run @HustlewithAmin on YouTube — 925 subs, 50 videos in 3 months, all showing the same Etsy stuff I teach inside.",
+  intro: "I'm Amin. I run @HustlewithAmin — 925 subs, 50 videos in 3 months, all showing the same Etsy system I sell inside.",
   paragraphs: [
     "I started selling digital products on Etsy in early 2026. My first proof video was 'How I Made $800 in 15 Days' — it's pinned on the channel. The 'How I Made $4,000 in 90 Days' came right after. All real, all from a laptop in Pakistan.",
     "I'm not a long-time guru. I'm 3 months into building this channel publicly. That's the entire pitch: I'm in the trenches right now, not selling 2019 tactics.",
@@ -236,7 +234,7 @@ export const pricing = {
   headline: "$39.9. That's it.",
   sub: "Pay once. Lifetime access. WhatsApp me your receipt and I'll add you to the group within 24 hours.",
   included: [
-    "All 8 modules · 48 lessons · 22 hours",
+    "All 6 modules — full lesson library",
     "Direct WhatsApp access to Amin (no chatbots)",
     "Pakistani seller payouts checklist",
     "Halal income framework",
@@ -262,14 +260,14 @@ export const faqs: Faq[] = [
   { q: "How much money do I need to start selling on Etsy?", a: "Etsy charges ~$0.20 per listing. Realistic startup budget: PKR 3,000–5,000 for your first 20 listings + a Canva Pro subscription (optional). Module 1 covers the exact math." },
   { q: "What's the refund policy?", a: "All payments are final. We do not offer refunds once payment is processed and access is granted. The full Refund Policy is linked in the footer — paying confirms you've read and accept it. Strict policy because the content is digital and immediately downloadable." },
   { q: "Is this halal? I don't want anything with riba or shady tactics.", a: "Yes — Etsy digital products is one of the cleanest online income models. You're selling a product, getting paid in USD, no interest involved. I cover the halal-income framework explicitly in module 1." },
-  { q: "How is the paid program different from your free YouTube videos?", a: "Free videos give you ideas. The paid program gives you a 48-lesson structure in the order you actually need it, plus WhatsApp access to me when you're stuck. Half the content overlaps — but the structure and direct support are what people pay for." },
+  { q: "How is the paid program different from your free YouTube videos?", a: "Free videos give you ideas. The paid program gives you the same content in the order you actually need it, plus WhatsApp access when you're stuck. Half overlaps. The structure and direct support are what people pay for." },
   { q: "Will I really get direct WhatsApp access to you, Amin?", a: "Yes — within 24 hours of paying you get added to the private WhatsApp group, and you can DM me directly. There's no automation, no team filtering. I cap the group at 50 active members at a time so I can actually answer." },
 ];
 
 export const finalCta = {
   kicker: "If you've read this far",
   headline: "Stop saving Etsy videos. Start listing products.",
-  sub: "$39.9 today, your first dollar sale possible in 30 days. Or close this tab — but then please stop bookmarking videos that won't move you.",
+  sub: "$39.9 today. First dollar sale is realistic in 30 days. Or close this tab and keep bookmarking — but you already know how that ends.",
   cta: "Pay $39.9 + WhatsApp me",
   note: "Direct WhatsApp: +92 315 132 4140 · I reply within 24 hours · 19 / 50 group seats open",
 };

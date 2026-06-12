@@ -5,7 +5,7 @@ import { aboutAmin, brand } from "../content";
  * SWAP FOR REAL AMIN HEADSHOT before launch by replacing AMIN_PORTRAIT below
  * with `/amin.jpg` and dropping the file in /public/amin.jpg.
  */
-const AMIN_PORTRAIT = "https://i.pravatar.cc/600?img=60";
+const AMIN_PORTRAIT = "/amin.jpg";
 
 export function About() {
   return (

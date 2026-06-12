@@ -11,7 +11,7 @@ export function Curriculum() {
         <div className="narrow" style={{ padding: 0, textAlign: "center", margin: "0 auto 3rem" }}>
           <p className="eyebrow">What&rsquo;s inside</p>
           <h2 className="h-2" style={{ marginTop: "1.25rem" }}>
-            {program.modules} modules. {program.lessons} lessons. <span className="serif orange">{program.hours} hours.</span>
+6 Modules <span className="serif orange">For You</span>
           </h2>
           <p className="lead" style={{ marginTop: "1.25rem" }}>
             Every module ends with a concrete outcome — not just &ldquo;knowledge&rdquo;. By week 8 you&rsquo;ve launched, gotten your first sale, and built a system you can scale.

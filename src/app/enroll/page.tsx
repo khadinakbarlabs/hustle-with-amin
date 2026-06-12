@@ -8,49 +8,38 @@ export const metadata: Metadata = {
     "Pay $39.9 (or PKR equivalent) via Easypaisa, JazzCash, bank transfer or Wise. Submit your details + payment screenshot. Amin adds you within 24 hours.",
 };
 
-/**
- * Bank / payment details — REPLACE THE PLACEHOLDERS with your real accounts
- * before going live. Account numbers are intentionally fake.
- */
 const PAYMENT_OPTIONS = [
   {
-    id: "easypaisa",
-    title: "Easypaisa",
-    note: "Fastest from Pakistan · ~30 sec confirmation",
+    id: "nayapay",
+    title: "NayaPay",
+    logo: "https://www.google.com/s2/favicons?domain=nayapay.com&sz=64",
+    note: "Instant · most popular",
     rows: [
-      { label: "Account title", value: "Muhammad Amin" },
-      { label: "Number", value: "+92 315 132 4140" },
+      { label: "Account title", value: "Khadin Akbar" },
+      { label: "Number", value: "0317 088 7540" },
       { label: "Amount", value: "PKR 10,999" },
     ],
   },
   {
-    id: "jazzcash",
-    title: "JazzCash",
-    note: "Same number as Easypaisa",
+    id: "sadapay",
+    title: "SadaPay",
+    logo: "https://www.google.com/s2/favicons?domain=sadapay.pk&sz=64",
+    note: "Same number",
     rows: [
-      { label: "Account title", value: "Muhammad Amin" },
-      { label: "Number", value: "+92 315 132 4140" },
-      { label: "Amount", value: "PKR 10,999" },
-    ],
-  },
-  {
-    id: "bank",
-    title: "Bank transfer (PKR)",
-    note: "HBL · IBAN ready for IBFT",
-    rows: [
-      { label: "Bank", value: "Habib Bank Limited (HBL)" },
-      { label: "Account title", value: "Muhammad Amin" },
-      { label: "IBAN", value: "PK00 HABB 0000 0000 0000 0000" },
+      { label: "Account title", value: "Khadin Akbar" },
+      { label: "Number", value: "0317 088 7540" },
       { label: "Amount", value: "PKR 10,999" },
     ],
   },
   {
     id: "wise",
     title: "Wise — USD",
+    logo: "https://www.google.com/s2/favicons?domain=wise.com&sz=64",
     note: "For international (UAE / UK / US students)",
     rows: [
-      { label: "Email on Wise", value: "amin@hustlewithamin.com" },
-      { label: "Currency", value: "USD" },
+      { label: "Account name", value: "Khadin Akbar Ventures LLC" },
+      { label: "Email on Wise", value: "khadinakbar@icloud.com" },
+      { label: "Wise tag", value: "@khadinakbarventuresllc" },
       { label: "Amount", value: "$39.9" },
     ],
   },
@@ -177,8 +166,20 @@ export default function EnrollPage() {
                     gap: "0.5rem",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "0.5rem" }}>
-                    <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 800 }}>{opt.title}</h3>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                      {opt.logo && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={opt.logo}
+                          alt={opt.title}
+                          width={24}
+                          height={24}
+                          style={{ borderRadius: 6, objectFit: "contain" }}
+                        />
+                      )}
+                      <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 800 }}>{opt.title}</h3>
+                    </div>
                     <span className="muted" style={{ fontSize: "0.75rem" }}>{opt.note}</span>
                   </div>
                   <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -216,20 +217,6 @@ export default function EnrollPage() {
               ))}
             </ul>
 
-            <p
-              className="muted"
-              style={{
-                marginTop: "1.5rem",
-                marginBottom: 0,
-                fontSize: "0.8rem",
-                padding: "0.75rem 1rem",
-                background: "var(--c-bg)",
-                border: "1px dashed var(--c-line)",
-                borderRadius: 10,
-              }}
-            >
-              ⚠️ Placeholder account numbers. Replace with your real ones in <code style={{ fontFamily: "var(--f-mono)" }}>src/app/enroll/page.tsx</code> before launch.
-            </p>
           </section>
 
           <EnrollForm />

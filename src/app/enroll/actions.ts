@@ -1,22 +1,9 @@
 "use server";
 
-/**
- * Enrollment form submission handler.
- *
- * Current behaviour: validates fields, builds a WhatsApp deeplink with the
- * applicant's summary pre-filled, returns it to the client to redirect into
- * WhatsApp (where the user attaches the actual payment-screenshot file in
- * the chat). The screenshot File is received but NOT persisted in this version.
- *
- * Before launch, wire screenshot upload to one of:
- *   - Cloudflare R2 / S3 (presigned PUT)
- *   - Resend email-with-attachment
- *   - Supabase Storage
- *   - Vercel Blob
- * and email Amin a copy of the submission + the screenshot URL.
- */
+import { Resend } from "resend";
 
 const WHATSAPP_NUMBER = "923151324140";
+const NOTIFY_EMAILS = ["khadinakbaronline@gmail.com", "meetwithamin@gmail.com"];
 
 export interface EnrollmentResult {
   ok: boolean;
@@ -64,20 +51,6 @@ export async function submitEnrollment(
     screenshotNote = "No screenshot uploaded yet — please send your payment screenshot as the next message in WhatsApp.";
   }
 
-  // TODO: persist screenshot to R2/S3/email here.
-  // eslint-disable-next-line no-console
-  console.log("[enroll] new submission", {
-    at: new Date().toISOString(),
-    name,
-    email,
-    whatsapp,
-    country,
-    method,
-    notes,
-    screenshot_filename: screenshot instanceof File ? screenshot.name : null,
-    screenshot_size_bytes: screenshot instanceof File ? screenshot.size : 0,
-  });
-
   const summary = [
     `Hi Amin, I want to enroll in the $39.9 Etsy beginner system.`,
     ``,
@@ -94,6 +67,33 @@ export async function submitEnrollment(
     .join("\n");
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+
+  // Send notification email — fire-and-forget, don't block the redirect
+  if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== "re_your_key_here") {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    resend.emails.send({
+      from: "Hustle with Amin <onboarding@resend.dev>",
+      to: NOTIFY_EMAILS,
+      subject: `New enrollment: ${name} via ${method}`,
+      text: [
+        `New enrollment submission — Hustle with Amin`,
+        ``,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `WhatsApp: ${whatsapp}`,
+        `Country: ${country}`,
+        `Paid via: ${method}`,
+        notes ? `Notes: ${notes}` : null,
+        ``,
+        screenshotNote,
+        ``,
+        `---`,
+        `Submitted at: ${new Date().toISOString()}`,
+      ].filter(Boolean).join("\n"),
+    }).catch((err: unknown) => {
+      console.error("[enroll] email send failed", err);
+    });
+  }
 
   return { ok: true, whatsappUrl };
 }
